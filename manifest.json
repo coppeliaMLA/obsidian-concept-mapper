@@ -1,0 +1,9 @@
+{
+  "id": "concept-mapper",
+  "name": "Concept Mapper",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Draw concept maps from plain sentences in ```conceptmap blocks: Tensorflow =implements= deep neural nets.",
+  "author": "Simon Raper",
+  "isDesktopOnly": false
+}
