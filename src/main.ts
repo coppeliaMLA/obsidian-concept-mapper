@@ -41,7 +41,6 @@ function obsidianTheme(resolve: boolean): Partial<Theme> {
     name: "obsidian",
     background: resolve ? cssVar("--background-primary") || "#ffffff" : "transparent",
     fontFamily: cssVar("--font-text") || "sans-serif",
-    nodeRadius: 4,
   };
   for (const [key, variable] of Object.entries(OBSIDIAN_VARS)) {
     (theme as Record<string, string>)[key] = resolve ? cssVar(variable) : `var(${variable})`;
