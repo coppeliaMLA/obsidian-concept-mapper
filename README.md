@@ -41,8 +41,29 @@ Blocks tagged `concept-map` work too.
 - **Default direction**: for blocks without a `direction` line.
 - **Three-way relations**: a plain forking line, or a small circle at the junction.
 
-Hover over a map for **Copy SVG**. The copy has the theme's colours resolved, so it pastes
-cleanly into other apps.
+- **Link to notes**: on by default (see below).
+
+## Zoom and pan
+
+Hold Cmd/Ctrl and scroll (or pinch on a trackpad) to zoom around the pointer, and drag to pan.
+Double-click resets. Hover over a map for the toolbar: zoom in, zoom out, reset, and **Copy as
+SVG**. The copy has the theme's colours resolved, so it pastes cleanly into other apps.
+
+## Links to notes
+
+A concept or relation that has a note of the same name is drawn in the link colour. Click it to
+open the note (Cmd/Ctrl-click opens a new tab); hover with Cmd/Ctrl held to preview it.
+
+- A concept's note is its name without the article: `A file =is a= abstract object` links "file"
+  to `File.md` and "abstract object" to `Abstract object.md`. A concept merged from singular and
+  plural ("container(s)") links to `Container.md` or `Containers.md`.
+- A relation's note is the whole sentence with the `=` signs removed: the line above links its
+  relation to `A file is a abstract object.md`. For a three-way relation every branch links to the
+  one sentence's note.
+- Matching ignores case, treats "an" as "a" (so `A file is an abstract object.md` matches too), and
+  ignores characters that can't appear in file names (`: / \ ? # ^ [ ] | * " < >`).
+- Notes are looked up when the map is drawn. After creating a note, re-open the note holding the map
+  to pick it up.
 
 ## Build and install
 

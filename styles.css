@@ -1,26 +1,60 @@
 .concept-mapper {
   position: relative;
+  padding: var(--size-4-2) 0;
+}
+
+.concept-mapper-viewport {
   display: flex;
   justify-content: center;
-  overflow-x: auto;
-  padding: var(--size-4-2) 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.concept-mapper-viewport.is-panning {
+  cursor: grabbing;
+}
+
+/* Once zoomed, one-finger drags pan the map instead of scrolling the note. */
+.concept-mapper-viewport.is-zoomed {
+  touch-action: none;
 }
 
 .concept-mapper svg {
   height: auto;
 }
 
-.concept-mapper-copy {
+.concept-mapper-toolbar {
   position: absolute;
   top: var(--size-4-1);
   right: var(--size-4-1);
-  font-size: var(--font-ui-smaller);
+  display: flex;
+  gap: var(--size-2-1);
   opacity: 0;
   transition: opacity 120ms ease-in-out;
 }
 
-.concept-mapper:hover .concept-mapper-copy {
+.concept-mapper:hover .concept-mapper-toolbar,
+.concept-mapper-toolbar:focus-within {
   opacity: 1;
+}
+
+/* Concepts and relations that open a note. */
+.concept-mapper .concept-mapper-linked {
+  cursor: pointer;
+}
+
+.concept-mapper g.concept-mapper-linked text {
+  fill: var(--link-color);
+}
+
+.concept-mapper g.concept-mapper-linked:hover text {
+  fill: var(--link-color-hover);
+  text-decoration: underline;
+}
+
+.concept-mapper g.concept.concept-mapper-linked:hover rect {
+  stroke: var(--link-color-hover);
 }
 
 .concept-mapper-error pre {
