@@ -74,14 +74,13 @@ open the note (Cmd/Ctrl-click opens a new tab); hover with Cmd/Ctrl held to prev
 ## Install
 
 The plugin isn't in Obsidian's community plugin list yet, so build it from source. You need Node
-22.12 or later and git. The plugin depends on the library through a sibling checkout
-(`file:../concept-mapper`), so clone both side by side:
+18 or later and git:
 
 ```sh
-git clone https://github.com/coppeliaMLA/concept-mapper.git
 git clone https://github.com/coppeliaMLA/obsidian-concept-mapper.git
-cd concept-mapper && npm install                  # also builds the library
-cd ../obsidian-concept-mapper && npm install && npm run build
+cd obsidian-concept-mapper
+npm install          # fetches the concept-mapper library from npm
+npm run build
 ```
 
 Then copy `main.js`, `manifest.json` and `styles.css` into your vault's
@@ -96,6 +95,14 @@ plugin list, and enable **Concept Mapper**.
 
 ## Development
 
-`npm run dev` rebuilds on change. After changing the library, rebuild it (`npm run build` in
-`../concept-mapper`) before rebuilding the plugin. Without `CONCEPT_MAPPER_PLUGIN_DIR`, `deploy`
-writes to `~/Documents/orak_iii/.obsidian/plugins/concept-mapper`.
+`npm run dev` rebuilds on change. Without `CONCEPT_MAPPER_PLUGIN_DIR`, `deploy` writes to
+`~/Documents/orak_iii/.obsidian/plugins/concept-mapper`.
+
+The plugin uses the [concept-mapper](https://www.npmjs.com/package/concept-mapper) release from
+npm. To build against a local checkout of the library instead, clone it beside this repo and link
+it:
+
+```sh
+npm install --no-save ../concept-mapper    # uses your checkout; rebuild it after changes
+npm install                                # back to the npm release
+```

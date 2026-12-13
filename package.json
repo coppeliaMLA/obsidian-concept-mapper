@@ -9,7 +9,7 @@
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
-    "concept-mapper": "file:../concept-mapper"
+    "concept-mapper": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
