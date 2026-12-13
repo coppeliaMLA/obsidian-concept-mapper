@@ -12,7 +12,7 @@ Tensorflow =was developed by= Google
 ```
 ````
 
-Rendering is done by the standalone [concept-mapper](../concept-mapper) library, which also has
+Rendering is done by the standalone [concept-mapper](https://github.com/coppeliaMLA/concept-mapper) library, which also has
 a CLI and a browser bundle, so the same maps work outside Obsidian.
 
 ## Syntax
@@ -31,6 +31,12 @@ X =processes= Y =for= Z              %% three-way relation: X forks to Y and Z
   forks into a "processes" branch to Y and a "for" branch to Z.
 - `A == B`: an unlabelled arrow. `A` alone: a concept on its own. `%%`: a comment.
 - The same text names the same concept everywhere in the block.
+- A leading article is dropped (`a sample space`, `the sample space` and `sample space` are one
+  concept), and a name used both singular and plural is one concept, labelled "container(s)".
+- Classes (sets of things: `a dog`, `containers`) are drawn with rounded corners, objects (single
+  things: `Google`, `the host`) with sharp ones.
+
+The full syntax is in the [concept-mapper README](https://github.com/coppeliaMLA/concept-mapper#syntax).
 
 Blocks tagged `concept-map` work too.
 
@@ -65,19 +71,31 @@ open the note (Cmd/Ctrl-click opens a new tab); hover with Cmd/Ctrl held to prev
 - Notes are looked up when the map is drawn. After creating a note, re-open the note holding the map
   to pick it up.
 
-## Build and install
+## Install
 
-The plugin depends on the library through a sibling checkout (`file:../concept-mapper`), so clone
-both side by side:
+The plugin isn't in Obsidian's community plugin list yet, so build it from source. You need Node
+22.12 or later and git. The plugin depends on the library through a sibling checkout
+(`file:../concept-mapper`), so clone both side by side:
 
 ```sh
-cd ../concept-mapper && npm install && npm run build
+git clone https://github.com/coppeliaMLA/concept-mapper.git
+git clone https://github.com/coppeliaMLA/obsidian-concept-mapper.git
+cd concept-mapper && npm install                  # also builds the library
 cd ../obsidian-concept-mapper && npm install && npm run build
-npm run deploy     # copies main.js, manifest.json and styles.css into the vault
 ```
 
-`deploy` writes to `~/Documents/orak_iii/.obsidian/plugins/concept-mapper`. Set
-`CONCEPT_MAPPER_PLUGIN_DIR` to target another vault. Then enable **Concept Mapper** under
-Settings → Community plugins.
+Then copy `main.js`, `manifest.json` and `styles.css` into your vault's
+`.obsidian/plugins/concept-mapper/` folder, or let `deploy` do it:
 
-`npm run dev` rebuilds on change. Rebuild the library first if you change it.
+```sh
+CONCEPT_MAPPER_PLUGIN_DIR="/path/to/your/vault/.obsidian/plugins/concept-mapper" npm run deploy
+```
+
+In Obsidian, open Settings → Community plugins, turn off Restricted mode if it is on, reload the
+plugin list, and enable **Concept Mapper**.
+
+## Development
+
+`npm run dev` rebuilds on change. After changing the library, rebuild it (`npm run build` in
+`../concept-mapper`) before rebuilding the plugin. Without `CONCEPT_MAPPER_PLUGIN_DIR`, `deploy`
+writes to `~/Documents/orak_iii/.obsidian/plugins/concept-mapper`.
